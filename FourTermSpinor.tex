@@ -1,0 +1,302 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.15in,top=1.02in,bottom=1.05in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{iftex}
+\ifXeTeX
+  \special{pdf:docinfo << /Title (A sheaf realizing the four-term spinor)
+    /Author (Jared Castorena & GPT Astra 6.3 & Gemini) >>}
+\fi
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathrm{HH}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\rk}{\operatorname{rank}}
+\newtheorem*{mainthm}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\pagestyle{myheadings}
+\markright{\small\itshape A sheaf realizing the four-term spinor}
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries A sheaf realizing the four-term spinor\par}
+  \vspace{0.8em}
+  {\large Jared Castorena \enspace\&\enspace GPT Astra 6.3 \enspace\&\enspace Gemini\par}
+\end{center}
+\vspace{0.4em}
+\begin{abstract}
+On a product of two complex abelian surfaces, the external tensor product
+of two point ideals realizes an explicit four-term spinor. We prove that
+Hochschild evaluation on this sheaf is surjective in every degree and
+identify its kernel with the exterior annihilator of the spinor.
+In degree two the kernel has dimension ten. Every class with a nonzero
+mixed component obstructs a first-order lift of the sheaf.
+\end{abstract}
+
+\section{The realization problem}
+
+Let $A$ and $B$ be complex abelian surfaces, $X=A\times B$, and choose
+points $p\in A$ and $q\in B$. Write $I_p$ and $I_q$ for their ideal sheaves.
+For $S=A,B$ put
+\[
+  W_S=H^0(S,T_S)\oplus H^1(S,\OO_S),\qquad W=W_A\oplus W_B .
+\]
+The Hochschild--Kostant--Rosenberg (HKR) identification gives
+$\HH^*(X)=\Lambda^*W$. Indeed, the tangent bundle is trivial and
+$H^*(X,\OO_X)$ is the exterior algebra on $H^1(X,\OO_X)$. The trivial
+Todd class makes the usual correction to HKR the identity \cite{CRV}.
+
+We use the exterior model of the spin representation for the split
+quadratic space $W\oplus W^\vee$. Its spinor space is $\Lambda^*W$,
+with $W$ acting by exterior multiplication and $W^\vee$ by contraction.
+To compare spinors with Chern characters, fix a holomorphic volume form
+$\Omega$ on $X$. On forms, vectors in $H^0(X,T_X)$ act by contraction
+and classes in $H^1(X,\OO_X)$ by left exterior multiplication.
+We say that a sheaf $E$ \emph{realizes} $f\in\Lambda^*W$ if
+$f\cdot\Omega=\ch(E)$. Do the classes that annihilate $f$ also act
+trivially on $E$?
+
+\begin{mainthm}
+Let $F=I_p\boxtimes I_q$. There are complex bases
+$(e_0,e_1,e_6,e_7)$ of $W_A$ and $(e_2,e_3,e_4,e_5)$ of $W_B$ and a
+volume form for which $F$ realizes
+\begin{equation}\label{eq:spinor}
+ f=(e_{01}+e_{67})(e_{23}+e_{45})
+   =e_{0123}+e_{0145}+e_{2367}+e_{4567}.
+\end{equation}
+Here juxtaposition denotes exterior product and $e_{ij}=e_i\wedge e_j$,
+with the same convention for longer words. For every $k\geq 0$ the
+characteristic map
+\[
+  \ev_F^k\colon \HH^k(X)\longrightarrow \Ext_X^k(F,F)
+\]
+is surjective, with kernel $\{\xi\in\Lambda^k W:\xi\wedge f=0\}$.
+Its ranks in degrees zero through four are $1,8,18,8,1$, and all higher
+ranks vanish. In degree two it is injective on $W_A\otimes W_B$, and no
+element of the kernel has a nonzero component in this summand.
+\end{mainthm}
+
+The mixed summand consists of products of one degree-one class from
+each surface. As we show in Section~4, a first-order change of complex
+structure that mixes the two factors obstructs a simultaneous
+deformation of $F$. With $X$ fixed, the tangent space $\Ext_X^1(F,F)$
+to deformations of $F$ has dimension eight.
+
+\newpage
+\section{The sheaf and the action on forms}
+
+\paragraph{The ideal of the union.}
+Let $P$ and $Q$ be the pullbacks to $X$ of the cohomology classes of
+$p$ and $q$, each normalized to have integral one on its surface.
+Inside $\OO_X$ the two pulled-back ideals satisfy
+\[
+ \pi_A^*I_p\cdot\pi_B^*I_q
+ =\pi_A^*I_p\cap\pi_B^*I_q
+ = I_{(\{p\}\times B)\,\cup\,(A\times\{q\})}.
+\]
+To see both the equality and the identification with $F$, work on an
+affine product with coordinate ring $R\otimes_{\C}S$ and ideals
+$I\subset R$, $J\subset S$. Choosing vector-space complements to $I$
+and $J$ shows that $(I\otimes S)\cap(R\otimes J)=I\otimes J$.
+Multiplication identifies the tensor product of the extended ideals
+with this subspace. Tensoring free resolutions over $\C$ also shows
+that there are no higher Tor terms.
+
+Thus $F$ is torsion-free of rank one and is perfect since $X$ is smooth.
+For the closed immersion of a point, Grothendieck--Riemann--Roch
+gives $\ch(\OO_p)=[p]$ on $A$, and likewise for $q$ on $B$.
+The two ideal sequences now give
+\begin{equation}\label{eq:chern}
+  v(F)=\ch(F)=(1-P)(1-Q)=1-P-Q+PQ .
+\end{equation}
+The Mukai vector equals the Chern character here. The choice of product
+matters. The direct sum of the two pulled-back ideals has character
+$2-P-Q$, and their sum inside $\OO_X$ is the ideal of $(p,q)$, with
+character $1-PQ$.
+
+\paragraph{Choice of basis.}
+Choose bases $x_0,x_1$ and $x_2,x_3$ of the holomorphic one-forms on the
+two surfaces and set $\Omega_A=x_0x_1$, $\Omega_B=x_2x_3$ and
+$\Omega=\Omega_A\Omega_B$. Choose bases $y_6,y_7$ of $H^1(A,\OO_A)$
+and $y_4,y_5$ of $H^1(B,\OO_B)$ so that
+\[
+  y_6y_7\Omega_A=P,\qquad y_4y_5\Omega_B=Q .
+\]
+This normalization is possible since the top exterior product on each
+surface spans its top cohomology. We suppress pullbacks throughout.
+
+For $0\leq i\leq3$, let $e_i$ act by contraction with the vector dual
+to $x_i$. For $4\leq i\leq7$, let $e_i$ act by wedging with $y_i$.
+We use the total exterior grading and apply the rightmost operator first.
+These eight operators anticommute. The map
+\[
+ \Phi_\Omega\colon\Lambda^*W\longrightarrow
+       \bigoplus_{r,s}H^s(X,\Omega_X^r),\qquad u\longmapsto u\cdot\Omega
+\]
+is a linear isomorphism. Each basis word removes its selected $x_i$
+and inserts its selected $y_i$, producing a distinct basis form up to sign.
+
+Put $a=e_{01}+e_{67}$ and $b=e_{23}+e_{45}$. Since
+$\iota_{x_0^\vee}\iota_{x_1^\vee}(x_0x_1)=-1$, one obtains
+\[
+ a\cdot\Omega_A=-1+P,\qquad b\cdot\Omega_B=-1+Q .
+\]
+Both operators have even degree. Thus $\Phi_\Omega(ab)=(-1+P)(-1+Q)$.
+More explicitly, the four words in \eqref{eq:spinor} give
+\[
+  e_{0123}\mapsto 1,\qquad e_{0145}\mapsto -Q,\qquad
+  e_{2367}\mapsto -P,\qquad e_{4567}\mapsto PQ .
+\]
+Their sum is exactly \eqref{eq:chern}.
+
+\newpage
+\section{Hochschild evaluation}
+
+\paragraph{From the sheaf to its character.}
+View a Hochschild class as a graded natural transformation of the
+identity on the enhanced derived category of $X$. Its value on $F$
+is $\ev_F^k(\xi)\colon F\to F[k]$ for a class $\xi$ of degree $k$.
+By Huang's Theorems A and B \cite{H}, vanishing of this evaluation
+implies vanishing of the action on the Mukai vector. In detail, Theorem A
+identifies evaluation under HKR with contraction against the exponential
+Atiyah class of $F$. Theorem B then gives the implication for $v(F)$,
+since the Todd correction on $X$ is trivial. The argument applies to
+$F$ as a perfect complex.
+
+Write $L_f^k\colon\Lambda^kW\to\Lambda^{k+4}W$ for multiplication by $f$.
+Compatibility of the action with exterior multiplication gives
+$\xi\cdot v(F)=\Phi_\Omega(\xi\wedge f)$. Since $\Phi_\Omega$ is injective,
+\begin{equation}\label{eq:bounds}
+ \ker\ev_F^k\subseteq\ker L_f^k,\qquad
+ \rk L_f^k\leq \rk\ev_F^k\leq \dim\Ext_X^k(F,F).
+\end{equation}
+We compute the two outer quantities independently.
+
+\paragraph{The target dimensions.}
+On $A$ the ideal $I_p$ is simple. An endomorphism extends by double
+dual to an endomorphism of $\OO_A$ and hence is scalar. Its restriction
+off $p$ determines the original map by torsion-freeness. Serre duality
+now gives $\dim\Ext_A^2(I_p,I_p)=1$, since the canonical bundle is
+trivial. Riemann--Roch yields
+\[
+ \chi(I_p,I_p)=\int_A (1-[p])^2=-2,
+\]
+so the middle dimension is four. The same argument holds on $B$.
+By K\"unneth for external products of perfect complexes,
+\begin{equation}\label{eq:ext}
+ \sum_{k\geq0}\dim\Ext_X^k(F,F)\,t^k
+ =(1+4t+t^2)^2=1+8t+18t^2+8t^3+t^4 .
+\end{equation}
+
+\paragraph{The exterior ranks.}
+In each four-dimensional factor use the ordered basis $(u_0,u_1,u_2,u_3)$ and
+let $\omega=u_0u_1+u_2u_3$. Multiplication by $\omega$ sends the four
+basis vectors, in order, to
+\[
+ u_{023},\quad u_{123},\quad u_{012},\quad u_{013}.
+\]
+Thus it is an isomorphism in input degree one. Its image in input
+degree zero is the line spanned by $\omega$, and in input degree two the image
+is the top exterior line, since $u_{01}\omega=u_{0123}$. Higher inputs
+map to zero. The rank polynomial is therefore $1+4t+t^2$.
+
+On $\Lambda^iW_A\otimes\Lambda^jW_B$, multiplication by $f=ab$ is
+the tensor product of the two maps, with image of bidegree $(i+2,j+2)$.
+Distinct input bidegrees have disjoint output summands. Consequently
+\[
+ \sum_{k\geq 0}\rk L_f^k\,t^k
+ =\left(\sum_{i\geq 0}\rk L_a^i\,t^i\right)
+  \left(\sum_{j\geq 0}\rk L_b^j\,t^j\right)
+ =(1+4t+t^2)^2 .
+\]
+Comparison with \eqref{eq:ext} gives equality throughout
+\eqref{eq:bounds}. This proves surjectivity, and the
+kernel inclusion is an equality by rank--nullity.
+
+\newpage
+\section{The mixed obstruction}
+
+Write $\xi=\alpha+m+\beta$ according to the three summands of $\HH^2(X)$ below.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Summand & Dimension & Output bidegree & Rank & Nullity \\
+\midrule
+$\Lambda^2W_A$      & 6  & $(4,2)$ & 1  & 5 \\
+$W_A\otimes W_B$    & 16 & $(3,3)$ & 16 & 0 \\
+$\Lambda^2W_B$      & 6  & $(2,4)$ & 1  & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+On the middle summand the map is the tensor product of two isomorphisms.
+Neither of the other summands can cancel its image. More precisely,
+\begin{equation}\label{eq:kernel}
+ \ev_F^2(\xi)=0
+ \quad\Longleftrightarrow\quad
+ \alpha\wedge a=0,\qquad m=0,\qquad \beta\wedge b=0 .
+\end{equation}
+In either ordered basis $(u_0,u_1,u_2,u_3)$ the internal equation is
+$c_{01}+c_{23}=0$ on the six coefficients. A basis for its solution
+space is
+\[
+ u_{02},\quad u_{03},\quad u_{12},\quad u_{13},\quad u_{01}-u_{23}.
+\]
+These two five-dimensional spaces give the full kernel, completing the
+proof of the theorem. \hfill$\square$
+
+\begin{corollary}
+A class in $\HH^2(X)$ with nonzero mixed component obstructs a
+first-order lift of $F$. Among ordinary complex-structure directions,
+the kernel consists exactly of the deformations of the two factors.
+\end{corollary}
+
+\begin{proof}
+Use the identification of $\HH^*(X)$ with the Hochschild cohomology
+of quasi-coherent sheaves \cite{LV}. By \cite[Cor.~4.9]{L}, $\ev_F^2(\xi)$
+obstructs lifting $F$ in the associated first-order deformation of this
+category. Now apply \eqref{eq:kernel}. Of the sixteen mixed directions,
+four are bivectors, four lie in $H^2(X,\OO_X)$ and eight are ordinary, spanning
+\[
+ H^0(A,T_A)\otimes H^1(B,\OO_B)
+ \ \oplus\
+ H^1(A,\OO_A)\otimes H^0(B,T_B).
+\]
+The remaining ordinary directions are $H^1(A,T_A)\oplus H^1(B,T_B)$.
+Their basis vectors are precisely the first four words in each
+internal kernel basis above.
+\end{proof}
+
+\paragraph{Lean verification.}
+In \texttt{FourTermSpinor.lean} (Lean 4.36.0, \texttt{Std}),
+\texttt{realization} checks the four images in Section~2.
+For each exterior matrix in degrees zero through four,
+\texttt{rank\_certificate} counts the distinct nonzero rows and verifies
+that their supports are disjoint, proving independence.
+The theorem \texttt{kernel\_iff} checks the signs and equations
+in \eqref{eq:kernel}. The geometric arguments are separate.
+
+\begingroup
+\small
+\begin{thebibliography}{CRV}
+\setlength{\itemsep}{2pt}
+\bibitem[CRV]{CRV} D. Calaque, C. A. Rossi and M. Van den Bergh,
+\emph{C\u{a}ld\u{a}raru's conjecture and Tsygan's formality},
+Ann. of Math. (2) \textbf{176} (2012), 865--923.
+\bibitem[H]{H} S. Huang, \emph{A note on a question of Markman},
+J. Pure Appl. Algebra \textbf{225} (2021), no.~9, 106673.
+arXiv:2011.10207v3.
+\bibitem[L]{L} W. Lowen,
+\emph{Hochschild cohomology, the characteristic morphism and derived deformations},
+Compos. Math. \textbf{144} (2008), 1557--1580. arXiv:0707.2602.
+\bibitem[LV]{LV} W. Lowen and M. Van den Bergh,
+\emph{Hochschild cohomology of abelian categories and ringed spaces},
+Adv. Math. \textbf{198} (2005), 172--221.
+\end{thebibliography}
+\endgroup
+\end{document}

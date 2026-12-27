@@ -15,7 +15,7 @@ To first order, we can deform $A$ and $B$ independently and carry $F$ along. Any
 Write $P$ and $Q$ for the point classes pulled back from $A$ and $B$. Each point ideal contributes one factor to the Chern character of $F$.
 
 $$
-\operatorname{ch}(F)=(1-P)(1-Q)=1-P-Q+PQ.
+\mathrm{ch}(F)=(1-P)(1-Q)=1-P-Q+PQ.
 $$
 
 The last term records the intersection point. Section 2 shows how to recover all four terms from a single spinor.

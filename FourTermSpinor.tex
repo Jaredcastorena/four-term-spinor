@@ -1,11 +1,15 @@
+% SPDX-License-Identifier: CC-BY-NC-4.0
+% This paper and its LaTeX source are licensed under CC BY-NC 4.0.
+% https://creativecommons.org/licenses/by-nc/4.0/
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1.15in,top=1.02in,bottom=1.05in,headheight=14pt,headsep=16pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage{iftex}
-\ifXeTeX
-  \special{pdf:docinfo << /Title (A sheaf realizing the four-term spinor)
-    /Author (Jared Castorena & GPT Astra 6.3 & Gemini) >>}
-\fi
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A sheaf realizing the four-term spinor},
+  pdfauthor={Jared Castorena \& GPT Astra 6.3 \& Gemini},
+  pdfsubject={Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)}
+}
 \newcommand{\OO}{\mathcal O}
 \newcommand{\HH}{\mathrm{HH}}
 \newcommand{\C}{\mathbb C}
@@ -86,6 +90,14 @@ each surface. As we show in Section~4, a first-order change of complex
 structure that mixes the two factors obstructs a simultaneous
 deformation of $F$. With $X$ fixed, the tangent space $\Ext_X^1(F,F)$
 to deformations of $F$ has dimension eight.
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+  \centering\footnotesize
+  This paper is licensed under Creative Commons Attribution-NonCommercial
+  4.0 International.\\[2pt]
+  \url{https://creativecommons.org/licenses/by-nc/4.0/}
+\end{minipage}
 
 \newpage
 \section{The sheaf and the action on forms}

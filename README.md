@@ -55,3 +55,11 @@ lean +leanprover/lean4:v4.36.0 FourTermSpinor.lean
 ```
 
 On success, Lean prints the axioms used by each of the three results and exits without errors.
+
+## License
+
+The [paper](FourTermSpinor.pdf) and its [LaTeX source](FourTermSpinor.tex) are licensed under [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
+
+You may share and adapt the paper for noncommercial purposes. Please credit the authors, link to the license, and indicate any changes.
+
+This license applies only to the paper and its LaTeX source. The [Lean file](FourTermSpinor.lean) has no separate software license at present.
